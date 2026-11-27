@@ -2,6 +2,8 @@ package com.senai.senamora.Entity;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "Usuarios")
 public class Usuario {
@@ -11,36 +13,42 @@ public class Usuario {
     private long id;
 
     private String nome;
-    private int idade;
     private String profissao;
     @Enumerated(EnumType.STRING)
     private Genero genero;
     private boolean verificado;
     private String biografia;
-    private int numero;
+    private String numero;
+    private String foto;
+    private String email;
+    private LocalDate dt_nasc;
 
     public Usuario() {
     }
 
-    public Usuario(String nome, int idade, String profissao, Genero genero, boolean verificado, String biografia, int numero) {
+    public Usuario(String nome, String profissao, Genero genero, boolean verificado, String biografia, String numero, String foto, String email, LocalDate dt_nasc) {
         this.nome = nome;
-        this.idade = idade;
         this.profissao = profissao;
         this.genero = genero;
         this.verificado = verificado;
         this.biografia = biografia;
         this.numero = numero;
+        this.foto = foto;
+        this.email = email;
+        this.dt_nasc = dt_nasc;
     }
 
-    public Usuario(long id, String nome, int idade, String profissao, Genero genero, boolean verificado, String biografia, int numero) {
+    public Usuario(long id, String nome, String profissao, Genero genero, boolean verificado, String biografia, String numero, String foto, String email, LocalDate dt_nasc) {
         this.id = id;
         this.nome = nome;
-        this.idade = idade;
         this.profissao = profissao;
         this.genero = genero;
         this.verificado = verificado;
         this.biografia = biografia;
         this.numero = numero;
+        this.foto = foto;
+        this.email = email;
+        this.dt_nasc = dt_nasc;
     }
 
     public long getId() {
@@ -57,14 +65,6 @@ public class Usuario {
 
     public void setNome(String nome) {
         this.nome = nome;
-    }
-
-    public int getIdade() {
-        return idade;
-    }
-
-    public void setIdade(int idade) {
-        this.idade = idade;
     }
 
     public String getProfissao() {
@@ -99,11 +99,35 @@ public class Usuario {
         this.biografia = biografia;
     }
 
-    public int getNumero() {
+    public String getNumero() {
         return numero;
     }
 
-    public void setNumero(int numero) {
+    public void setNumero(String numero) {
         this.numero = numero;
+    }
+
+    public String getFoto() {
+        return foto;
+    }
+
+    public void setFoto(String foto) {
+        this.foto = foto;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public LocalDate getDt_nasc() {
+        return dt_nasc;
+    }
+
+    public void setDt_nasc(LocalDate dt_nasc) {
+        this.dt_nasc = dt_nasc;
     }
 }

@@ -19,7 +19,9 @@ public class UsuarioService {
     }
 
     public void salvarUsuario(Usuario uzuario){
-        Usuario usuario = new Usuario (uzuario.getNome(),uzuario.getIdade(), uzuario.getProfissao(), uzuario.getGenero(), uzuario.isVerificado(), uzuario.getBiografia(), uzuario.getNumero());
+        Usuario usuario = new Usuario (uzuario.getNome(), uzuario.getProfissao(), uzuario.getGenero(),
+                uzuario.isVerificado(), uzuario.getBiografia(), uzuario.getNumero(), uzuario.getFoto(), uzuario.getEmail(),
+                uzuario.getDt_nasc());
         usuarioRepository.save(usuario);
     }
 
@@ -30,7 +32,6 @@ public class UsuarioService {
         if (usuarioOp.isPresent()) {
             Usuario usuarioExistente = usuarioOp.get();
             usuarioExistente.setNome(dadosAtualizados.getNome());
-            usuarioExistente.setIdade(dadosAtualizados.getIdade());
             usuarioExistente.setGenero(dadosAtualizados.getGenero());
             usuarioExistente.setProfissao(dadosAtualizados.getProfissao());
             usuarioExistente.setBiografia(dadosAtualizados.getBiografia());

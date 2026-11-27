@@ -4,5 +4,6 @@ public enum Genero {
 
     Masculino,
     Feminino,
+    Não_bináio,
     Outro
 }

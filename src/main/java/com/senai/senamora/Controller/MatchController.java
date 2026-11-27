@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/matches")
+@CrossOrigin(origins = "*")
 public class MatchController {
 
     @Autowired
