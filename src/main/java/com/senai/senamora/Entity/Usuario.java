@@ -15,23 +15,32 @@ public class Usuario {
     private String profissao;
     @Enumerated(EnumType.STRING)
     private Genero genero;
+    private boolean verificado;
+    private String biografia;
+    private int numero;
 
     public Usuario() {
     }
 
-    public Usuario(String nome, int idade, String profissao, Genero genero) {
+    public Usuario(String nome, int idade, String profissao, Genero genero, boolean verificado, String biografia, int numero) {
         this.nome = nome;
         this.idade = idade;
         this.profissao = profissao;
         this.genero = genero;
+        this.verificado = verificado;
+        this.biografia = biografia;
+        this.numero = numero;
     }
 
-    public Usuario(long id, String nome, int idade, String profissao, Genero genero) {
+    public Usuario(long id, String nome, int idade, String profissao, Genero genero, boolean verificado, String biografia, int numero) {
         this.id = id;
         this.nome = nome;
         this.idade = idade;
         this.profissao = profissao;
         this.genero = genero;
+        this.verificado = verificado;
+        this.biografia = biografia;
+        this.numero = numero;
     }
 
     public long getId() {
@@ -72,5 +81,29 @@ public class Usuario {
 
     public void setGenero(Genero genero) {
         this.genero = genero;
+    }
+
+    public boolean isVerificado() {
+        return verificado;
+    }
+
+    public void setVerificado(boolean verificado) {
+        this.verificado = verificado;
+    }
+
+    public String getBiografia() {
+        return biografia;
+    }
+
+    public void setBiografia(String biografia) {
+        this.biografia = biografia;
+    }
+
+    public int getNumero() {
+        return numero;
+    }
+
+    public void setNumero(int numero) {
+        this.numero = numero;
     }
 }

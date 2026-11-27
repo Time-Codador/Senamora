@@ -19,7 +19,7 @@ public class UsuarioService {
     }
 
     public void salvarUsuario(Usuario uzuario){
-        Usuario usuario = new Usuario (uzuario.getNome(),uzuario.getIdade(), uzuario.getProfissao(), uzuario.getGenero());
+        Usuario usuario = new Usuario (uzuario.getNome(),uzuario.getIdade(), uzuario.getProfissao(), uzuario.getGenero(), uzuario.isVerificado(), uzuario.getBiografia(), uzuario.getNumero());
         usuarioRepository.save(usuario);
     }
 
@@ -33,6 +33,8 @@ public class UsuarioService {
             usuarioExistente.setIdade(dadosAtualizados.getIdade());
             usuarioExistente.setGenero(dadosAtualizados.getGenero());
             usuarioExistente.setProfissao(dadosAtualizados.getProfissao());
+            usuarioExistente.setBiografia(dadosAtualizados.getBiografia());
+            usuarioExistente.setVerificado(dadosAtualizados.isVerificado());
 
             return Optional.of(usuarioRepository.save(usuarioExistente));
         }
