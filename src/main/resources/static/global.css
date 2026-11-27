@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-sizing: border-box;
+}
+:root {
+    --color-red900: #1f0308;
+    --color-red800: #36060f;
+    --color-red700: #590d1b;
+    --color-red600: #801326;
+    --color-red500: #b91c1c;
+    --color-red400: #ef4444;
+    --color-red300: #fca5a5;
+    --color-white: #ffffff;
+    --color-yellow: #FFBA43;
+    --color-dark: #171616;
+    --font-title: "Bebas Neue", sans-serif;
+    --font-body: "Inter", sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background-color: var(--color-red900);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+h1, h2, h3 {
+    font-family: var(--font-title);
+    letter-spacing: 1px;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.text-highlight {
+    color: var(--color-red400);
+}
+.section-padding {
+    padding: 70px 0;
+}
+.bg-dark-alt {
+    background-color: var(--color-red800);
+}

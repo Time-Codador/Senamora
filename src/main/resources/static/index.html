@@ -1,90 +1,246 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Senamora</title>
+    <meta name="author" content="Paola Cristine">
+    <meta name="description" content="Pagina SeNamora? para procurar a sua verdadeira paixao inesperada chegou para mudar as regras dos aplicativos de relacionamento.">
+    <meta name="keywords" content="HTML,CSS,Amor,match">
+    <title>SeNamora?</title>
+
+    <link rel="stylesheet" href="global.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <h1>Senamora</h1>
-    <nav>
-        <button class="active" onclick="mudarTela('descobrir', this)">Explorar</button>
-        <button onclick="mudarTela('matches', this)">Matches</button>
-        <button onclick="mudarTela('cadastro', this)">Perfil</button>
-    </nav>
+<!-- Cabeçalho -->
+<header class="navbar">
+    <div class="container navbar-content">
+        <a href="#inicio" class="logo-area">
+            <img src="Logo.svg" alt="Logo SeNamora?" class="logo-img">
+            <span>Se<strong class="text-highlight">Namora?</strong></span>
+        </a>
+        <nav>
+            <ul class="menu">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#meu-perfil">Meu Perfil</a></li>
+                <li><a href="#match">Match</a></li>
+                <li><a href="#diferenciais">Diferenciais</a></li>
+                <li><a href="#avaliacoes">Avaliações</a></li>
+                <li><a href="chat.html" target="_blank">Chat</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <a href="#modal-login" class="btn-login">Login / Perfil</a>
+        </div>
+    </div>
 </header>
-
-<main>
-    <!-- TELA 1: EXPLORAR -->
-    <section id="tela-descobrir" class="tela ativa">
-        <div id="card-container" class="card-usuario">
-            <div class="card-info">
-                <h2 id="card-nome">Carregando...</h2>
-                <span id="card-profissao" class="tag">...</span>
-                <span id="card-genero" class="tag">...</span>
-                <p id="card-biografia">Buscando perfis...</p>
+<!-- Seção Principal (Hero) -->
+<main id="inicio" class="hero">
+    <div class="container hero-content">
+        <h1>O melhor site de <span class="text-highlight">namoro</span></h1>
+        <p>Seja para um café sem pressa, boas risadas ou um romance para a vida toda, este é o lugar certo para conhecer gente interessante de verdade.</p>
+        <a href="#modal-login" class="btn-primary">Encontrar sua alma gêmea</a>
+    </div>
+</main>
+<!-- Nova Seção: Perfil do Usuário Cadastrado (Pronta para integração com API do Back-end) -->
+<section id="meu-perfil" class="section-padding bg-dark-alt">
+    <div class="container">
+        <h2 class="section-title">Seu Perfil <span class="text-highlight">Cadastrado</span></h2>
+        <p class="section-subtitle">Assim que você se cadastrar, seus dados aparecerão aqui para encontrar seus matches</p>
+        <!-- Container alvo para o back-end injetar/atualizar os dados do usuário -->
+        <div id="api-user-profile" class="registered-user-card">
+            <div class="registered-avatar-box">
+                <img
+                        id="user-avatar"
+                        data-field="foto"
+                        src="Logo.svg"
+                        alt="Foto do Usuário Cadastrado"
+                        class="registered-avatar"
+                >
+                <span class="status-badge">Online</span>
+            </div>
+            <div class="registered-info">
+                <div class="registered-header">
+                    <h3 id="user-name" data-field="nome">Aguardando cadastro...</h3>
+                    <a href="#modal-login" class="btn-edit-profile">Editar / Cadastrar</a>
+                </div>
+                <div class="registered-tags">
+                    <span class="info-tag">💼 <strong id="user-profession" data-field="profissao">Profissão não informada</strong></span>
+                    <span class="info-tag">⚧ <strong id="user-gender" data-field="genero">Gênero</strong></span>
+                    <span class="info-tag">🎂 <strong id="user-birthdate" data-field="nascimento">Data de nascimento</strong></span>
+                    <span class="info-tag">✉️ <strong id="user-email" data-field="email">seu@email.com</strong></span>
+                </div>
+                <p id="user-bio" data-field="biografia" class="registered-bio">
+                    Clique em "Login / Perfil" ou "Encontrar sua alma gêmea" para preencher seu perfil e exibi-lo aqui automaticamente via API.
+                </p>
             </div>
         </div>
+    </div>
+</section>
+<!-- Seção de Perfis em Destaque -->
+<section class="section-padding">
+    <div class="container">
+        <h2 class="section-title">Pessoas que combinam com você</h2>
 
-        <div class="acoes-swipe">
-            <button class="btn-acao btn-nope" onclick="rejeitarUsuario()">✖</button>
-            <button class="btn-acao btn-like" onclick="curtirUsuario()">♥</button>
+        <div class="premium-users">
+            <div class="user-card">
+                <img src="McKevinho.svg" alt="Mc Kevinho" class="thumb">
+                <h3>Mc Kevinho ✔️</h3>
+                <span class="stars">⭐⭐⭐⭐⭐</span>
+            </div>
+            <div class="user-card">
+                <img src="Matue.svg" alt="Matuê" class="thumb">
+                <h3>Matuê ✔️</h3>
+                <span class="stars">⭐⭐⭐⭐⭐</span>
+            </div>
+            <div class="user-card">
+                <img src="Luana-Paris.svg" alt="Luana Paris" class="thumb">
+                <h3>Luana Paris</h3>
+                <span class="stars">⭐⭐⭐⭐⭐</span>
+            </div>
+            <div class="user-card">
+                <img src="PaollaOliveira.svg" alt="Paolla Oliveira" class="thumb">
+                <h3>Paolla Oliveira ✔️</h3>
+                <span class="stars">⭐⭐⭐⭐⭐</span>
+            </div>
+            <div class="user-card">
+                <img src="Juanjota.svg" alt="Juan Jota" class="thumb">
+                <h3>Juan Jota</h3>
+                <span class="stars">⭐⭐⭐⭐⭐</span>
+            </div>
         </div>
-    </section>
-
-    <!-- TELA 2: MATCHES -->
-    <section id="tela-matches" class="tela">
-        <h2>Seus Matches</h2>
-        <div id="lista-matches" class="lista-matches">
-            <p>Nenhum match ainda.</p>
+    </div>
+</section>
+<!-- Seção de Match -->
+<section id="match" class="section-padding bg-dark-alt">
+    <div class="container">
+        <h2 class="section-title">Deu <span class="text-highlight">Match!</span> ❤️</h2>
+        <p class="section-subtitle">Veja como funciona a conexão entre perfis com interesses em comum</p>
+        <div class="match-box">
+            <div class="match-profile">
+                <img src="PaollaOliveira.svg" alt="Paolla Oliveira" class="match-photo">
+                <h3>Paolla Oliveira ✔️</h3>
+                <span>Atriz • 98% de afinidade</span>
+            </div>
+            <div class="match-center">
+                <div class="match-badge">98% MATCH</div>
+                <div class="match-heart">💘</div>
+                <p>Vocês curtiram um ao outro!</p>
+                <a href="chat.html" target="_blank" class="btn-primary">Enviar Mensagem</a>
+            </div>
+            <div class="match-profile">
+                <img src="Matue.svg" alt="Matuê" class="match-photo">
+                <h3>Matuê ✔️</h3>
+                <span>Cantor • 98% de afinidade</span>
+            </div>
         </div>
-    </section>
+    </div>
+</section>
+<!-- Seção de Diferenciais -->
+<section id="diferenciais" class="section-padding">
+    <div class="container">
+        <h2 class="section-title">Nossos <span class="text-highlight">Diferenciais</span></h2>
 
-    <!-- TELA 3: CADASTRO DE USUÁRIO -->
-    <section id="tela-cadastro" class="tela">
-        <form id="form-usuario">
-            <h2>Cadastrar Usuário</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <h3>Match Inteligente 🔄</h3>
+                <p>Conectamos você com pessoas que compartilham os mesmos gostos musicais, hobbies e objetivos.</p>
+            </div>
+            <div class="card">
+                <h3>Perfis Verificados ✔️</h3>
+                <p>Segurança em primeiro lugar para garantir conversas reais sem perfis falsos.</p>
+            </div>
+            <div class="card">
+                <h3>Chat Interativo 💬</h3>
+                <div class="chat-preview">
+                    <div class="chat-bubble left"><p>Olá! Tudo bem com você?</p></div>
+                    <div class="chat-bubble right"><p>Oi! Tudo ótimo, e com você?</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Seção de Avaliações -->
+<section id="avaliacoes" class="section-padding bg-dark-alt">
+    <div class="container">
+        <h2 class="section-title">Avaliações de quem já usa</h2>
 
-            <input type="text" id="nome" placeholder="Nome completo" required>
-            <input type="email" id="email" placeholder="E-mail" required>
-            <input type="text" id="profissao" placeholder="Profissão / Curso" required>
+        <div class="grid-cards">
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"O SeNamora? mudou minha forma de conhecer pessoas. Muito mais leve e seguro!"</p>
+                <strong>— Camila S.</strong>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Conheci alguém incrível logo na primeira semana usando os filtros de interesse."</p>
+                <strong>— Rafael M.</strong>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Rodapé -->
+<footer class="app-footer">
+    <div class="container">
+        <div class="footer-links">
+            <a href="#">Privacidade</a>
+            <a href="#">Termos de Uso</a>
+            <a href="#">Contato</a>
+        </div>
+        <p>2026 SeNamora?. Todos os direitos reservados.</p>
+    </div>
+</footer>
+<!-- Modal de Login / Cadastro de Perfil Completo -->
+<div id="modal-login" class="modal-overlay">
+    <div class="modal-box">
+        <a href="#" class="close-modal" title="Fechar">&times;</a>
+        <h2>Seu Perfil no Se<span class="text-highlight">Namora?</span></h2>
+        <p class="modal-subtitle">Preencha seus dados para entrar e encontrar seu match</p>
 
-            <label for="dt_nasc">Data de Nascimento:</label>
-            <input type="date" id="dt_nasc" required>
-
-            <input type="text" id="numero" placeholder="Número (ex: 11999999999)" required>
-
-            <select id="genero" required>
-                <option value="">Selecione o gênero...</option>
-                <option value="Masculino">Masculino</option>
-                <option value="Feminino">Feminino</option>
-                <option value="Não_bináio">Não-binário</option>
-                <option value="Outro">Outro</option>
-            </select>
-
-
-            <input type="url" id="foto" placeholder="URL da foto (opcional)">
-            <textarea id="biografia" rows="3" placeholder="Escreva sua biografia..."></textarea>
-
-            <label class="checkbox-label">
-                <input type="checkbox" id="verificado"> Perfil Verificado
-            </label>
-
-            <button type="submit" class="btn-submit">Salvar Usuário</button>
+        <form id="form-cadastro-perfil" action="#" method="POST" class="profile-form">
+            <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" name="nome" placeholder="Ex: Paola Cristine" required>
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email" required>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="profissao">Profissão</label>
+                    <input type="text" id="profissao" name="profissao" placeholder="Ex: Designer, Médica..." required>
+                </div>
+                <div class="form-group">
+                    <label for="genero">Gênero</label>
+                    <select id="genero" name="genero" required>
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Feminino">Feminino</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Não-binário">Não-binário</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="nascimento">Data de Nascimento</label>
+                    <input type="date" id="nascimento" name="nascimento" required>
+                </div>
+                <div class="form-group">
+                    <label for="foto">URL da Foto de Perfil</label>
+                    <input type="url" id="foto" name="foto" placeholder="https://exemplo.com/minha-foto.jpg" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="biografia">Biografia</label>
+                <textarea id="biografia" name="biografia" rows="3" placeholder="Conte um pouco sobre você, seus hobbies e o que procura..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-block">Salvar Perfil e Entrar</button>
         </form>
-    </section>
-</main>
-
-<!-- MODAL DE MATCH -->
-<div id="modal-match">
-    <h2>DEU MATCH!</h2>
-    <p id="texto-match">Vocês se curtiram!</p>
-    <button class="btn-submit" onclick="fecharModal()">Continuar explorando</button>
+    </div>
 </div>
-
-<script src="app.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
