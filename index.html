@@ -4,116 +4,409 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Paola Cristine">
-<meta name="description" content="Pagina SeNamora? para procurar a sua verdadeira paixao inesperada chegou para mudar as regras dos aplicativos de relacionamento. Nossa plataforma foi feita para quem busca mais do que aparências: focamos em interesses reais, perfis verificados e uma comunidade segura onde o amor e a amizade acontecem naturalmente.">
-<meta name="keywords" content="HTML,CSS,Amor,match">
-<title>SeNamora?</title>
-<link rel="stylesheet" href="./src/style/style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Forum&family=Kaisei+Decol&family=Ms+Madi&display=swap" rel="stylesheet">
+    <title>SeNamora?</title>
+    <link rel="stylesheet" href="./src/style/style.css">
+    <link rel="preconnect" href="https://googleapis.com">
+    <style>
+        /* =========================================
+   BARRA DE PESQUISA IDÊNTICA AO ZOOM
+   ========================================= */
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 460px;
+    height: 52px;
+    /* Fundo fosco translúcido rosado/acinzentado */
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(150, 140, 145, 0.25) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    /* Borda branca fina + aro externo translúcido igual à imagem */
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.3);
+    border-radius: 50px;
+    padding: 4px 5px 4px 14px;
+}
 
+.wing-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.search-box button {
+    width: 82px;
+    height: 40px;
+    border-radius: 50px;
+    border: none;
+    background-color: #9e0b16; /* Vermelho escuro sólido da imagem */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.search-box button:hover {
+    background-color: #bd0f1c;
+}
+
+.search-box button:active {
+    transform: scale(0.96);
+}
+
+.search-box button svg {
+    width: 20px;
+    height: 20px;
+}
+
+    </style>
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Forum&family=Kaisei+Decol&family=Ms+Madi&display=swap" rel="stylesheet">
 </head>
 <body>
-    
-  <header class="hero-section">
-    <img src="./src/assets/img/logo.jpg" alt="Logo SeNamora?">
-    <img src="./src/assets/img/barradepesquisa.png" alt="Barra de Pesquisa">
-    <img src="./src/assets/img/sensibilidade1.png" alt="Sensibildade 1">
-    <img src="./src/assets/img/sensibildade2.png" alt="Sensibildade 2">
-    <img src="./src/assets/img/sensibilidade3.png" alt="Sensibilidade 3">
+
+    <!-- 1. TOPO / HERO SECTION -->
+    <header class="hero-section">
+ <div class="hero-top">
+    <!-- Barra de pesquisa funcional -->
+  <div class="search-box">
+    <!-- Asa detalhada igual à da imagem -->
+    <svg class="wing-icon" viewBox="0 0 36 36" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M29 5C21 7 12 13 9 23C8 26 9 29 12 30C15 31 18 29 19 26C21 26 23 24 23 22C25 22 27 20 27 18C29 17 30 14 29 11C30 9 30 7 29 5Z"/>
+        <path d="M13 24C16 20 21 15 27 11"/>
+        <path d="M16 27C19 24 22 21 25 18"/>
+    </svg>
+
+    <input type="text" id="searchInput" placeholder="Buscar no SeNamora?">
+
+    <button id="searchBtn" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <line x1="20" y1="20" x2="15.8" y2="15.8"></line>
+        </svg>
+    </button>
+</div>
+
+        <div class="hero-main">
+            <div class="hero-texts">
+                <h1>FIQUE POR DENTRO DAS NOVIDADES!</h1>
+                <p class="Forum">...e venha encontrar a sua paixão inesperada!</p>
+            </div>
+            <img src="./src/assets/img/logo.jpg" alt="Logo SeNamora?" class="hero-logo">
         </div>
- <h1>FIQUE POR DENTRO DAS NOVIDADES!</h1>
+
+      <div class="hero-bottom">
+    <button class="btn-assine">SAIBA MAIS</button>
+    <div class="accessibility-icons">
+        <img src="./src/assets/img/sensibilidade1.png" alt="Visão">
+        <img src="./src/assets/img/sensibildade2.png" alt="Audição">
+        <img src="./src/assets/img/sensibilidade3.png" alt="Toque">
+    </div>
+</div>
     </header>
 
-    <!-- 2. SEÇÃO DE PERFIL / CADASTRO (Fundo Branco com Ícone Vermelho) -->
+    <!-- 2. PERFIL / CADASTRO -->
     <section class="profile-registration">
-        <div class="avatar-upload">
-            <div class="icon-placeholder">👤➕</div>
+    <div class="profile-left">
+        <p class="cursive-label" id="fotoLabel">Alterar foto?</p>
+        <!-- Campo oculto que abre a galeria/arquivos -->
+        <input type="file" id="inputFoto" accept="image/*" hidden>
+        
+        <!-- Círculo clicável -->
+        <div class="avatar-circle" id="btnEscolherFoto" title="Clique para adicionar sua foto">
+            <span>👤+</span>
         </div>
-        <div class="form-fields">
-            <p>Nome: _________</p>
-            <p>Idade: _________</p>
-            <p>Biografia: _________</p>
-        </div>
-    </section>
+    </div>
 
-    <!-- 3. LISTA DE USUÁRIOS PREMIUM/VERIFICADOS (Fundo Escuro com Asas) -->
+    <div class="profile-right">
+        <span class="warning-text">Imagem ilustrativa! Apenas para maior de 18 anos.</span>
+        
+        <form id="formPerfil" class="profile-fields-form">
+            <div class="field-row">
+                <label for="cadNome">Nome :</label>
+                <input type="text" id="cadNome" placeholder="Digite seu nome">
+            </div>
+
+            <div class="field-row">
+                <label for="cadIdade">Idade :</label>
+                <input type="number" id="cadIdade" min="18" max="99" placeholder="Ex: 24">
+            </div>
+
+            <div class="field-row">
+                <label for="cadProfissao">Profissão :</label>
+                <input type="text" id="cadProfissao" placeholder="Sua profissão">
+            </div>
+
+            <div class="field-row">
+                <label for="cadProcura">O que procura? :</label>
+                <input type="text" id="cadProcura" placeholder="Namoro, amizade...">
+            </div>
+
+            <div class="field-row">
+                <label for="cadDefine">Como se define? :</label>
+                <input type="text" id="cadDefine" placeholder="Romântico, divertido...">
+            </div>
+
+            <button type="submit" class="btn-salvar-perfil">SALVAR PERFIL</button>
+        </form>
+    </div>
+</section>
+
+    <!-- 3. USUÁRIOS VERIFICADOS (Fundo Preto com Asas Douradas) -->
     <section class="premium-users">
-        <div class="user-row">
-            <img src="user1.jpg" alt="Avatar" class="thumb">
-            <div class="user-details">
-                <h3> Mc Kevinho ✔️<p></p></h3>
-                <span class="stars">⭐⭐⭐⭐⭐</span>
+        <div class="gender-filters">
+            <span class="gender-btn female">♀</span>
+            <span class="gender-btn male">♂</span>
+        </div>
+
+        <div class="user-list">
+            <div class="user-card">
+                <img src="./src/assets/img/user1.jpg" alt="Mc Kevinho" class="user-avatar">
+                <div class="user-info">
+                    <div class="name-bar">Mc Kevinho <span class="verified">✔</span></div>
+                    <div class="age-bar">34 anos ⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+
+            <div class="user-card">
+                <img src="./src/assets/img/user2.jpg" alt="Matue" class="user-avatar">
+                <div class="user-info">
+                    <div class="name-bar">Matue <span class="verified">✔</span></div>
+                    <div class="age-bar">32 anos ⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+
+            <div class="user-card">
+                <img src="./src/assets/img/user3.jpg" alt="Luana Paris" class="user-avatar">
+                <div class="user-info">
+                    <div class="name-bar">Luana Paris</div>
+                    <div class="age-bar">33 anos ⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+
+            <div class="user-card">
+                <img src="./src/assets/img/user4.jpg" alt="Paolla Oliveira" class="user-avatar">
+                <div class="user-info">
+                    <div class="name-bar">Paolla Oliveira <span class="verified">✔</span></div>
+                    <div class="age-bar">39 anos ⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+
+            <div class="user-card">
+                <img src="./src/assets/img/user5.jpg" alt="Juan Jota" class="user-avatar">
+                <div class="user-info">
+                    <div class="name-bar">Juan Jota</div>
+                    <div class="age-bar">32 anos ⭐⭐⭐⭐⭐</div>
+                </div>
             </div>
         </div>
-        <div class="user-row">
-            <img src="user1.jpg" alt="Avatar" class="thumb">
-            <div class="user-details">
-                <h3> Matue ✔️ </h3>
-                <span class="stars">⭐⭐⭐⭐⭐</span>
-        </div>
-        </div>    
-        <div class="user-row">
-            <img src="user1.jpg" alt="Avatar" class="thumb">
-            <div class="user-details">
-                <h3> Luana Paris <p></p> </h3>
-                <span class="stars">⭐⭐⭐⭐⭐</span>
-            </div>
-        </div>      
-        <div class="user-row">
-            <img src="user1.jpg" alt="Avatar" class="thumb">
-            <div class="user-details">
-                <h3> Paolla Oliveira ✔️<p></p> </h3>
-                <span class="stars">⭐⭐⭐⭐⭐</span>
-            </div>
-        </div>
-        <div class="user-row">
-            <img src="user1.jpg" alt="Avatar" class="thumb">
-            <div class="user-details">
-                <h3> Juan Jota <p></p> </h3>
-                <span class="stars">⭐⭐⭐⭐⭐</span>
-            </div>  
-        </div>
-        <!-- Repita a estrutura para os outros usuários da lista -->
     </section>
 
-    <!-- 4. SEÇÃO DE MATCH / CONEXÃO (Fundo Azul com Setas) -->
+    <!-- 4. SEÇÃO DE MATCH (Fundo Azul) -->
     <section class="match-section">
-        <div class="match-grid">
-            <div class="user-photo"></div>
-            <div class="match-arrows">🔄</div>
-            <div class="user-photo empty"></div>
+        <h2 class="cursive-title">Juliano Alvarenga quer conhecer Você!</h2>
+        <div class="match-container">
+            <img src="./src/assets/img/juliano.jpg" alt="Juliano" class="match-photo">
+            <div class="match-sync">🔄</div>
+            <div class="avatar-circle large"><span>👤</span></div>
+        </div>
+        <div class="match-actions">
+            <button class="btn-match red">NÃO GOSTEI</button>
+            <button class="btn-match black">MANDAR OI/OI?</button>
+            <button class="btn-match red">GOSTEI MUITO</button>
         </div>
     </section>
 
-    <!-- 5. ÁREA DE CHAT / MENSAGENS -->
+    <!-- 5. CHAT / MENSAGENS (Fundo Preto) -->
     <section class="chat-section">
-        <div class="chat-bubble left"><p>Olá! Tudo bem com você?</p></div>
-        <div class="chat-bubble right"><p>Oi! Tudo ótimo, e com você?</p></div>
+        <div class="chat-row left">
+            <img src="./src/assets/img/juliano.jpg" alt="Juliano" class="chat-avatar">
+            <div class="bubble">Olá! eu sou o Juliano como você se chama?</div>
+        </div>
+
+        <div class="chat-row right">
+            <div class="bubble">Eu sou Iris, prazer em conhecer você!</div>
+            <div class="avatar-circle small"><span>👤</span></div>
+        </div>
+
+        <div class="chat-row left">
+            <img src="./src/assets/img/juliano.jpg" alt="Juliano" class="chat-avatar">
+            <div class="bubble">Belo nome. Vamos sair em algum dia? De onde é?</div>
+        </div>
+
+        <div class="chat-row right">
+            <div class="bubble">Bora! Sou do RJ</div>
+            <div class="avatar-circle small"><span>👤</span></div>
+        </div>
     </section>
 
-    <!-- 6. SEÇÃO DE INDICAÇÕES / REDES SOCIAIS (Fundo Vinho) -->
-    <section class="social-recommendations">
-        <!-- Linhas com fotos, nomes e botões de redes sociais (Twitter/Insta) -->
+    <!-- 6. PESSOAS QUE VOCÊ TALVEZ CONHEÇA (Fundo Vinho com Asas) -->
+    <section class="suggestions-section">
+        <h3 class="section-tag">Pessoas que você talvez conheça...</h3>
+        
+        <div class="suggestion-card">
+            <img src="./src/assets/img/bruno.jpg" alt="Bruno Goes" class="sug-photo">
+            <div class="sug-bar">
+                <span>Bruno Goes</span>
+                <div class="sug-status"><span class="icon-send">➤</span> <span class="dot red"></span> Online agora</div>
+            </div>
+        </div>
+
+        <div class="suggestion-card">
+            <img src="./src/assets/img/gloria.jpg" alt="Gloria Groove" class="sug-photo">
+            <div class="sug-bar">
+                <span>Gloria Groove</span>
+                <div class="sug-status"><span class="icon-send">➤</span> <span class="dot blue"></span> Offline agora</div>
+            </div>
+        </div>
+
+        <div class="suggestion-card">
+            <img src="./src/assets/img/yuri.jpg" alt="Yuri Vinicius" class="sug-photo">
+            <div class="sug-bar">
+                <span>Yuri Vinicius</span>
+                <div class="sug-status"><span class="icon-send">➤</span> <span class="dot blue"></span> Offline agora</div>
+            </div>
+        </div>
+
+        <div class="suggestion-card">
+            <img src="./src/assets/img/cris.jpg" alt="Cris del matoso" class="sug-photo">
+            <div class="sug-bar">
+                <span>Cris del matoso</span>
+                <div class="sug-status"><span class="icon-send">➤</span> <span class="dot red"></span> Online agora</div>
+            </div>
+        </div>
     </section>
 
-    <!-- 7. DEPOIMENTOS E AVALIAÇÕES (Cards Pretos com Estrelas) -->
+    <!-- 7. DEPOIMENTOS (Fundo Marrom Avermelhado) -->
     <section class="testimonials-section">
-        <div class="testimonial-card">
-            <div class="stars">⭐⭐⭐⭐⭐</div>
-            <p>"O seNamora? mudou minha forma de conhecer pessoas..."</p>
+        <h2 class="testimonials-header">Veja o que estão dizendo sobre nós ❤️</h2>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-item">
+                <img src="./src/assets/img/pedro.jpg" alt="Pedro Luiz" class="test-avatar">
+                <div class="test-content">
+                    <p class="test-name">⭐⭐⭐⭐⭐ Pedro Luiz</p>
+                    <p>Passei boa parte da minha vida carregando arrependimentos, tomando decisões erradas e tentando esconder minhas dores atrás de uma fachada de durão... Mas aí eu conheci ela... Carmen Diaz❤️.</p>
+                </div>
+            </div>
+
+            <div class="testimonial-item">
+                <img src="./src/assets/img/patrick.jpg" alt="Patrick Jane" class="test-avatar">
+                <div class="test-content">
+                    <p class="test-name">⭐⭐⭐⭐⭐ Patrick Jane</p>
+                    <p>Durante muito tempo, achei que conhecia as pessoas melhor do que elas mesmas... Então encontrei a Teresa Lisbon. ❤️ Entrei no SeNamora? sem grandes expectativas, mas até os melhores investigadores precisam de uma ajudinha.</p>
+                </div>
+            </div>
+
+            <div class="testimonial-item center-card">
+                <img src="./src/assets/img/pietra.jpg" alt="Pietra Vianna" class="test-avatar">
+                <div class="test-content">
+                    <p class="test-name">⭐⭐⭐⭐⭐ Pietra Vianna</p>
+                    <p>Rapaziada, vou ser sincero com vocês: eu baixei o SeNamora? sem muita expectativa... Mas olha no que deu: encontrei a Cláudia, o amor da minha vida! ❤️</p>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- 8. RODAPÉ (Fundo Azul Escuro) -->
     <footer class="app-footer">
-        <div class="footer-links">
-            <a href="#">Privacidade</a>
-            <a href="#">Termos de Uso</a>
-            <a href="#">Contato</a>
+        <div class="footer-top">
+            <p class="footer-about">Para saber mais sobre nós.</p>
+            <div class="contact-row">
+                <span class="cursive-contact">Contato :</span>
+                <div class="contact-details">
+                    <p>11 90025-29.201</p>
+                    <p>senamora.com.br</p>
+                    <p>@senamoraoficial</p>
+                      <div class="footer-bottom">
+            <p>Se precise, Denuncie 181.</p>
+            <div class="footer-icons">
+                <img src="./src/assets/img/sensibilidade1.png" alt="Ícone 1">
+                <img src="./src/assets/img/sensibildade2.png" alt="Ícone 2">
+                <img src="./src/assets/img/sensibilidade3.png" alt="Ícone 3">
+            </div>
         </div>
-        <p>2026 seNamora?. Todos os direitos reservados.</p>
     </footer>
+
+    <!-- 👇 COLE O <script> AQUI, ENTRE O </footer> E O </body> 👇 -->
+    <script>
+        const btnAssine = document.querySelector('.btn-assine');
+        if (btnAssine) {
+            btnAssine.addEventListener('click', () => {
+                document.querySelector('.profile-registration').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        const btnFemale = document.querySelector('.gender-btn.female');
+        const btnMale = document.querySelector('.gender-btn.male');
+        const userCards = document.querySelectorAll('.user-card');
+
+        if (btnFemale && btnMale) {
+            btnFemale.addEventListener('click', () => {
+                alert('Filtrando perfis femininos...');
+                userCards.forEach((card, index) => {
+                    card.style.display = (index === 2 || index === 3) ? 'flex' : 'none';
+                });
+            });
+
+            btnMale.addEventListener('click', () => {
+                alert('Filtrando perfis masculinos...');
+                userCards.forEach((card, index) => {
+                    card.style.display = (index === 0 || index === 1 || index === 4) ? 'flex' : 'none';
+                });
+            });
+        }
+
+        const btnsMatch = document.querySelectorAll('.btn-match');
+        const matchTitle = document.querySelector('.match-section .cursive-title');
+
+        btnsMatch.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const texto = btn.textContent.trim();
+
+                if (texto === 'NÃO GOSTEI') {
+                    matchTitle.textContent = 'Perfil pulado! Procurando novo match...';
+                } 
+                else if (texto === 'MANDAR OI/OI?') {
+                    document.querySelector('.chat-section').scrollIntoView({ behavior: 'smooth' });
+                } 
+                else if (texto === 'GOSTEI MUITO') {
+                    matchTitle.textContent = '❤️ Deu Match com Juliano Alvarenga! ❤️';
+                    setTimeout(() => {
+                        document.querySelector('.chat-section').scrollIntoView({ behavior: 'smooth' });
+                    }, 1000);
+                }
+            });
+        });
+
+        const sendIcons = document.querySelectorAll('.icon-send');
+        sendIcons.forEach(icon => {
+            icon.style.cursor = 'pointer';
+            icon.addEventListener('click', (e) => {
+                const nomePessoa = e.target.closest('.sug-bar').querySelector('span').textContent;
+                alert(`Convite de conversa enviado para ${nomePessoa}!`);
+            });
+        });
+    </script>
 
 </body>
 </html>
