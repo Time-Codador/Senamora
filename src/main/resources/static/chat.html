@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeNamora? - Mensagens</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>MENSAGENS</h2>
+            <a href="index.html" class="back-btn">Voltar</a>
+        </div>
+        <div class="match-list">
+            <div class="match-item active">
+                <img src="Matue.svg" alt="Matuê" class="avatar">
+                <div class="match-info">
+                    <h4>MATUÊ <span class="verified">✔</span></h4>
+                    <p>E aí, bora trocar uma ideia?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-area">
+        <div class="chat-header">
+            <div class="chat-user">
+                <img src="Matue.svg" alt="Matuê" class="avatar">
+                <div>
+                    <h3 class="user-name">MATUÊ <span class="verified">✔</span></h3>
+                    <span class="user-status">Cantor • Online agora</span>
+                </div>
+            </div>
+            <span class="match-badge">98% MATCH</span>
+        </div>
+
+        <div class="messages-box" id="messagesBox">
+            <div class="message received">
+                Salve! Vi que deu 98% de afinidade por aqui 👀
+                <span class="time">16:28</span>
+            </div>
+        </div>
+
+        <form class="chat-input-area" id="chatForm">
+            <input type="text" id="messageInput" placeholder="Digite sua mensagem..." autocomplete="off" required>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+</div>
+
+<script src="chat.js"></script>
+</body>
+</html>
