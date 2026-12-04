@@ -43,7 +43,7 @@ function renderizarPerfilNaTela(usuario) {
     if (urlFoto && elementosPerfil.foto) {
         elementosPerfil.foto.src = urlFoto;
         elementosPerfil.foto.onerror = () => {
-            elementosPerfil.foto.src = './src/assets/img/Logo.svg';
+            elementosPerfil.foto.src = 'Logo.svg';
         };
     }
 }
