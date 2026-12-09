@@ -10,7 +10,7 @@ Organização do Time O desenvolvimento do projeto é dividido e gerenciado via 
 
 Enzo Kawakami: Responsável pelo desenvolvimento e lógica do algoritmo de correspondência e regras de negócio (Backend).
 
-Matheus Doom: Responsável pelo design visual da interface, identidade do projeto e desenvolvimento das telas do site (Frontend).
+Matheus: Responsável pelo design visual da interface, identidade do projeto e desenvolvimento das telas do site (Frontend).
 
 Paola: Responsável pela estruturação, estilização e desenvolvimento das telas e experiência do usuário (Frontend).
 
